@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Awareness Training</title>
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#14283a;--line:#b9c9d4;--hook:#0b6e8a;--flag:#ffe08a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c26;--card:#172a38;--ink:#e6eef3;--line:#34505f;--hook:#6cc7e0;--flag:#6b5300;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+h2{margin-top:40px}
+.mail,fieldset{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 16px}
+mark{background:var(--flag);color:inherit}
+label{display:block;padding:4px 0}
+button{background:var(--hook);color:var(--bg);border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Can you spot the hook?</h1>
+<p>Phishing is a fake message or website that tricks you into giving away passwords, OTPs or money. This sample has three warning signs, highlighted.</p>
+<div class="mail">
+<p>From: SBI Support &lt;<mark>help@sbi-verify-kyc.xyz</mark>&gt;<br>Subject: <mark>Account blocked in 2 hours</mark></p>
+<p>Dear customer, <mark>click here and enter your OTP</mark> to restore access.</p>
+</div>
+<p>The sender’s domain is not the bank’s, the deadline creates panic, and it asks for an OTP.</p>
+
+<h2>Types of phishing</h2>
+<ul>
+<li>Email phishing: mass fake emails.</li>
+<li>Spear phishing: a message written for one particular person.</li>
+<li>Smishing and vishing: phishing by SMS or phone call.</li>
+</ul>
+
+<h2>Fake websites</h2>
+<p>Check the domain letter by letter (<b>paypa1.com</b> is not paypal.com). A padlock only means the connection is encrypted, not that the site is honest.</p>
+
+<h2>Social engineering tactics</h2>
+<ul>
+<li>Urgency and fear: “act now or lose your account”.</li>
+<li>Authority: posing as your boss, bank or police.</li>
+<li>Reward and curiosity: prizes, refunds, “see who viewed you”.</li>
+</ul>
+
+<h2>Real examples</h2>
+<p>Between 2013 and 2015, fake invoices tricked Google and Facebook into paying over $100 million. In 2020, attackers phoned Twitter staff and gained access to internal tools.</p>
+
+<h2>Stay safe</h2>
+<ul>
+<li>Type the address yourself instead of clicking links.</li>
+<li>Turn on multi-factor authentication.</li>
+<li>Never share an OTP or password.</li>
+<li>Report suspicious messages. In India, use cybercrime.gov.in or call 1930 for online fraud.</li>
+</ul>
+
+<h2>Quiz</h2>
+<div id="quiz"></div>
+<button id="check">Check answers</button>
+<p id="score" role="status"></p>
+</main>
+<script>
+// [question, options, index of correct option, reason]
+const questions = [
+  ["A text asks you to update KYC today through a link. What do you do?",
+   ["Click the link", "Contact the bank through its official app or number", "Reply with your details"], 1,
+   "Verify through a channel you already trust."],
+  ["Which address is suspicious?",
+   ["amazon.in", "amazon.in.account-check.com", "www.amazon.in"], 1,
+   "The real domain here is account-check.com."],
+  ["A site shows a padlock. Is it definitely safe?",
+   ["Yes", "No"], 1,
+   "Phishing sites can use HTTPS too."],
+  ["A caller from “IT support” asks for your OTP. What do you do?",
+   ["Share it", "Hang up and report it"], 1,
+   "Genuine support never needs your OTP."]
+];
+const quiz = document.getElementById("quiz");
+questions.forEach(([q, options], i) => {
+  quiz.innerHTML += `<fieldset><legend>${q}</legend>` +
+    options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("") +
+    `<div id="r${i}"></div></fieldset>`;
+});
+document.getElementById("check").onclick = () => {
+  let score = 0;
+  questions.forEach(([, , answer, reason], i) => {
+    const picked = document.querySelector(`input[name=q${i}]:checked`);
+    const right = picked !== null && Number(picked.value) === answer;
+    if (right) score++;
+    document.getElementById("r" + i).textContent =
+      (right ? "Correct. " : picked ? "Wrong. " : "Not answered. ") + reason;
+  });
+  document.getElementById("score").textContent = `Score: ${score} / ${questions.length}`;
+};
+</script>
+</body>
+</html>
